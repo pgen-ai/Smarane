@@ -1,0 +1,17 @@
+# Install into the project venv, never system-wide:
+#   python3 -m venv .venv
+#   .venv/bin/python -m pip install -r kg/requirements.txt
+
+# Extraction (Azure OpenAI)
+openai>=1.40
+
+# Exact token counts for `extract.py --estimate`
+# (falls back to a ~4 chars/token guess if absent)
+tiktoken>=0.7
+
+# Optional: Entra ID auth instead of AZURE_OPENAI_API_KEY
+# azure-identity>=1.17
+
+# Optional: load straight into Neo4j with `to_neo4j.py --bolt`
+# (not needed if you run the generated graph.cypher via cypher-shell)
+# neo4j>=5.20

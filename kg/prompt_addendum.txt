@@ -1,0 +1,29 @@
+
+---------------------------------------------------
+
+Additional conventions
+
+16. The author of the memory is an entity. First-person references ("I", "me",
+    "my", "we") all refer to one PERSON entity whose name is exactly "Me", with
+    the pronoun recorded as an alias. Use it as the subject of relationships the
+    author is part of (OWNS, PAYS, WORKS_AT, HAS_ACCOUNT, ...). Do not invent a
+    real name for the author.
+
+17. Quantities, amounts, currencies, statuses, opinions and free-text modifiers
+    are `properties` on the entity or relationship they describe. Do not create
+    a separate entity for an amount ("3,100"), a duration ("1 year"), or a
+    quality ("bit slow").
+
+18. Only create a DATE entity for a date expression that names a real point or
+    period in time ("14th March", "November", "2nd August"). Relative
+    expressions with no resolvable value ("today", "tonight", "next month",
+    "this year") stay as a property. This follows rule 5: do not invent dates.
+
+19. Where the same real-world thing is named differently in different memories,
+    prefer the plainest full form as `name` and record the memory's exact
+    wording in `aliases` ("Bruno's pet insurance" -> name "Bruno's Pet
+    Insurance"; "hdfc bank" and "HDFC" -> name "HDFC Bank"). This is what makes
+    the same node merge across memories in Neo4j.
+
+20. If a memory contains no extractable entity, return empty arrays rather than
+    inventing content: {"entities": [], "relationships": []}.
